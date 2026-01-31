@@ -24,26 +24,37 @@ class _RequestsScreenState extends State<RequestsScreen> with SingleTickerProvid
       body: SafeArea(
         child: Column(
           children: [
-            AppBar(
-              backgroundColor: Colors.white,
-              elevation: 0,
-              title: const Text(
-                'Consultation Requests',
-                style: TextStyle(
-                  color: Colors.black87,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              bottom: TabBar(
-                controller: _tabController,
-                labelColor: const Color(0xFF4285F4),
-                unselectedLabelColor: Colors.grey,
-                indicatorColor: const Color(0xFF4285F4),
-                tabs: const [
-                  Tab(text: 'Pending (3)'),
-                  Tab(text: 'Accepted'),
-                  Tab(text: 'Rejected'),
+            Container(
+              color: Colors.white,
+              child: Column(
+                children: [
+                  Container(
+                    height: 56,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: const Row(
+                      children: [
+                        Text(
+                          'Consultation Requests',
+                          style: TextStyle(
+                            color: Colors.black87,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  TabBar(
+                    controller: _tabController,
+                    labelColor: const Color(0xFF4285F4),
+                    unselectedLabelColor: Colors.grey,
+                    indicatorColor: const Color(0xFF4285F4),
+                    tabs: const [
+                      Tab(text: 'Pending (3)'),
+                      Tab(text: 'Accepted'),
+                      Tab(text: 'Rejected'),
+                    ],
+                  ),
                 ],
               ),
             ),
