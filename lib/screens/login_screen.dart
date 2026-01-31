@@ -11,6 +11,49 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
   late TabController _tabController;
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  String? _phoneError;
+  String? _emailError;
+  
+  bool _isPhoneValid() {
+    final phone = _phoneController.text.trim();
+    if (phone.isEmpty) {
+      setState(() => _phoneError = 'Please enter your phone number');
+      return false;
+    }
+    if (phone.length != 10) {
+      setState(() => _phoneError = 'Please enter a valid 10-digit phone number');
+      return false;
+    }
+    if (!RegExp(r'^[0-9]+$').hasMatch(phone)) {
+      setState(() => _phoneError = 'Please enter only numbers');
+      return false;
+    }
+    setState(() => _phoneError = null);
+    return true;
+  }
+  
+  bool _isEmailValid() {
+    final email = _emailController.text.trim();
+    if (email.isEmpty) {
+      setState(() => _emailError = 'Please enter your email address');
+      return false;
+    }
+    if (!RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$').hasMatch(email)) {
+      setState(() => _emailError = 'Please enter a valid email address');
+      return false;
+    }
+    setState(() => _emailError = null);
+    return true;
+  }
+  
+  bool _isFormValid() {
+    if (_tabController.index == 0) {
+      return _isPhoneValid();
+    } else {
+      return _isEmailValid();
+    }
+  }
 
   @override
   void initState() {
@@ -125,8 +168,10 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                 height: 56,
                 child: ElevatedButton(
                   onPressed: () {
+                  if (_isFormValid()) {
                     Navigator.pushNamed(context, '/verification');
-                  },
+                  }
+                },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF4285F4),
                     shape: RoundedRectangleBorder(
@@ -225,7 +270,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.grey[300]!),
+            border: Border.all(color: _phoneError != null ? Colors.red : Colors.grey[300]!),
           ),
           child: Row(
             children: [
@@ -248,16 +293,28 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                 child: TextField(
                   controller: _phoneController,
                   keyboardType: TextInputType.phone,
-                  decoration: const InputDecoration(
+                  onChanged: (value) => _isPhoneValid(),
+                  decoration: InputDecoration(
                     hintText: 'Enter your phone number',
                     border: InputBorder.none,
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                   ),
                 ),
               ),
             ],
           ),
         ),
+        if (_phoneError != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              _phoneError!,
+              style: const TextStyle(
+                color: Colors.red,
+                fontSize: 12,
+              ),
+            ),
+          ),
       ],
     );
   }
@@ -279,7 +336,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.grey[300]!),
+            border: Border.all(color: _emailError != null ? Colors.red : Colors.grey[300]!),
           ),
           child: Row(
             children: [
@@ -300,16 +357,28 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                 child: TextField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
+                  onChanged: (value) => _isEmailValid(),
+                  decoration: InputDecoration(
                     hintText: 'Enter your email address',
                     border: InputBorder.none,
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                   ),
                 ),
               ),
             ],
           ),
         ),
+        if (_emailError != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              _emailError!,
+              style: const TextStyle(
+                color: Colors.red,
+                fontSize: 12,
+              ),
+            ),
+          ),
       ],
     );
   }

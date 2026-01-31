@@ -14,6 +14,8 @@ import 'screens/history_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/availability_screen.dart';
+import 'screens/edit_profile_screen.dart';
+import 'screens/notification_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -55,6 +57,8 @@ class MyApp extends StatelessWidget {
         '/profile': (context) => const ProfileScreen(),
         '/settings': (context) => const SettingsScreen(),
         '/availability': (context) => const AvailabilityScreen(),
+        '/edit-profile': (context) => const EditProfileScreen(),
+        '/notifications': (context) => const NotificationScreen(),
       },
     );
   }
